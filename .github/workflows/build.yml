@@ -6,21 +6,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
-      - name: Run Setup Script
-        run: bash setup.sh
-        
       - uses: actions/setup-java@v4
         with: { distribution: 'temurin', java-version: '17' }
         
-      # Naya Android Setup Step
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          packages: 'platforms;android-34 build-tools;34.0.0'
-          
-      - run: yes | sdkmanager --licenses || true
-      
-      - run: gradle assembleDebug --no-daemon
-      
+        
+      - name: Run Setup Script
+        run: bash setup.sh || true
+        
+      - name: Run Build Script
+        run: bash build_apk.sh
+        
       - uses: actions/upload-artifact@v4
         with: { name: myra-debug-apk, path: app/build/outputs/apk/debug/*.apk }
